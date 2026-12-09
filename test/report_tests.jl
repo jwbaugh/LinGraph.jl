@@ -109,10 +109,11 @@ chk("System display: plain numbers, report's state table", occursin(r"d/dt v_m\s
 # the walkthrough, run as a student would, log notes included
 root = normpath(joinpath(@__DIR__, ".."))
 io = IOBuffer()
-run(pipeline(`$(Base.julia_cmd()) --project=$root $(joinpath(root, "examples", "walkthrough.jl"))`, stdout=io, stderr=io))
-wt = String(take!(io))
+run(pipeline(`$(Base.julia_cmd()) --color=no --project=$root $(joinpath(root, "examples", "walkthrough.jl"))`, stdout=io, stderr=io))
+wt = replace(String(take!(io)), r"\e\[[0-9;]*m" => "")   # no color codes: they are not columns
 wtw = maximum(textwidth, split(wt, '\n'))
 chk("walkthrough lines within 79 columns (widest: $wtw)", wtw <= 79)
+wtw <= 79 || println("  widest line: ", repr(argmax(textwidth, split(wt, '\n'))))
 chk("walkthrough: plain numbers (no //, no Rational{...})", !occursin("//", wt) && !occursin("Rational{", wt))
 
 println(nfail == 0 ? "\nall report checks passed" : "\n$nfail check(s) FAILED")

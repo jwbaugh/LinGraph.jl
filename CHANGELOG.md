@@ -5,6 +5,13 @@ update, the folder is copied to `old/LinGraph-<version>/`.  Versions are
 MAJOR.MINOR.PATCH: the last number for fixes, the middle for new features;
 1.0.0 when students first get it (S27).
 
+## 0.5.1 (2026-12-07)
+
+- Test fix only: `report_tests` measured the walkthrough's width with Julia's
+  color codes included, so `] test` in a color terminal reported a 105-column
+  line that is really 79.  The walkthrough now runs with `--color=no`, any
+  color codes are stripped before measuring, and a failure prints the line.
+
 ## 0.5.0 (2026-12-07)
 
 LinGraph is now a Julia package, published at
