@@ -1,6 +1,6 @@
 # LinGraph: linear graphs to state equations (CE 337)
 
-Version 0.5.1 (see `CHANGELOG.md`; `LINGRAPH_VERSION` in Julia, read from `Project.toml`).
+Version 0.5.2 (see `CHANGELOG.md`; `LINGRAPH_VERSION` in Julia, read from `Project.toml`).
 
 A rewrite of `lingraph.jl` (v0.3), in layers: small things need only Julia's
 standard library; symbolic matrices and drawings are optional extras.

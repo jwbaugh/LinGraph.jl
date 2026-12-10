@@ -22,6 +22,7 @@ import TOML
 
 "The LinGraph version, from Project.toml (see CHANGELOG.md).  Shown in the report header."
 const LINGRAPH_VERSION = VersionNumber(TOML.parsefile(joinpath(@__DIR__, "..", "Project.toml"))["version"])
+include_dependency(joinpath(@__DIR__, "..", "Project.toml"))   # recompile when the version changes
 
 export netlist, state_space, outputs, input_value, input_rate
 export excess_states, invariants, exact_nullspace

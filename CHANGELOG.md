@@ -5,6 +5,18 @@ update, the folder is copied to `old/LinGraph-<version>/`.  Versions are
 MAJOR.MINOR.PATCH: the last number for fixes, the middle for new features;
 1.0.0 when students first get it (S27).
 
+## 0.5.2 (2026-12-08)
+
+Found while converting the S26 tuned-mass-damper notebook (Rowell 14.23).
+
+- Fix: the report header could show the previous version.  Julia keeps a
+  compiled copy of the package and rebuilds it only when a source file
+  changes; the version comes from `Project.toml`, which it did not watch, so
+  after 0.5.1 (a test-only change) the header still said 0.5.0.
+  `Project.toml` is now watched (`include_dependency`).
+- Branch equations with decimal values print 6 significant digits, as the
+  state-equation table does: `2.74265e+08 v_m₁`, not `2.7426538396162236e8 v_m₁`.
+
 ## 0.5.1 (2026-12-07)
 
 - Test fix only: `report_tests` measured the walkthrough's width with Julia's

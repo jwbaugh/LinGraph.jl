@@ -136,6 +136,7 @@ function branch_equation(b::Branch, g, nt, topo, part, params, T)
 end
 
 numstr(c::Rational) = denominator(c) == 1 ? string(numerator(c)) : "$(numerator(c))/$(denominator(c))"
+numstr(c::AbstractFloat) = fmt(c)       # 6 significant digits, as in the report
 numstr(c) = string(c)
 
 """
@@ -150,8 +151,9 @@ function equation_string(eq, part)
         for (c, nm) in zip(cs, names)
             iszero(c) && continue
             cs_ = numstr(c)
+            # parentheses around a sum (a + in an exponent, 2.7e+08, is not one)
             s = isequal(c, 1) ? "$nm" : isequal(c, -1) ? "-$nm" :
-                occursin(r"[ +]", cs_) ? "($cs_) $nm" : "$cs_ $nm"
+                occursin(r" |(?<!e)\+", cs_) ? "($cs_) $nm" : "$cs_ $nm"
             push!(terms, s)
         end
     end
