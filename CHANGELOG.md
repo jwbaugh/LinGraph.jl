@@ -5,6 +5,18 @@ update, the folder is copied to `old/LinGraph-<version>/`.  Versions are
 MAJOR.MINOR.PATCH: the last number for fixes, the middle for new features;
 1.0.0 when students first get it (S27).
 
+## 0.5.4 (2026-12-10)
+
+From the first full run on a fresh Windows 11 (about 20 minutes; the
+setup used 2.3 GB; the Mac host ran out of disk partway).
+
+- `setup/ce337.jl`, step 1 also checks free disk space: stops below 3 GB
+  before downloading anything, warns below 5 GB.
+- Step messages match where the time goes: packages compile as they are
+  added, so step 3 (10 to 15 minutes) and step 4 (a few minutes) are the
+  long ones, and step 5 only finishes what is left.
+- No change to LinGraph itself.
+
 ## 0.5.3 (2026-12-10)
 
 - New `setup/ce337.jl`: the course setup, run by students with one line in
