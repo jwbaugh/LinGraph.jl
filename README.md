@@ -1,14 +1,22 @@
 # LinGraph: linear graphs to state equations (CE 337)
 
-Version 0.5.2 (see `CHANGELOG.md`; `LINGRAPH_VERSION` in Julia, read from `Project.toml`).
+Version 0.5.3 (see `CHANGELOG.md`; `LINGRAPH_VERSION` in Julia, read from `Project.toml`).
 
 A rewrite of `lingraph.jl` (v0.3), in layers: small things need only Julia's
 standard library; symbolic matrices and drawings are optional extras.
 
 ## Installing
 
-LinGraph is a Julia package kept on GitHub (not in Julia's registry), so it
-is added by its address.  Students do this once, in the shared course
+Students run one line in Julia, which downloads and runs `setup/ce337.jl`
+(it checks the Julia version, makes a ce337 folder, sets up the course
+environment, installs Pluto, compiles, and checks that everything works):
+
+```julia
+import Downloads; include(Downloads.download("https://raw.githubusercontent.com/jwbaugh/LinGraph.jl/main/setup/ce337.jl"))
+```
+
+By hand, the same thing: LinGraph is a Julia package kept on GitHub (not in
+Julia's registry), so it is added by its address, once, in the shared course
 environment `ce337`:
 
 ```julia

@@ -1,7 +1,7 @@
 name = "LinGraph"
 uuid = "8a3a99f3-41f3-4763-bb5e-2f51b0159d36"
 authors = ["John Baugh <jwb@ncsu.edu>"]
-version = "0.5.2"
+version = "0.5.3"
 
 [deps]
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"

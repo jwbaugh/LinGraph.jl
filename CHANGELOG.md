@@ -5,6 +5,17 @@ update, the folder is copied to `old/LinGraph-<version>/`.  Versions are
 MAJOR.MINOR.PATCH: the last number for fixes, the middle for new features;
 1.0.0 when students first get it (S27).
 
+## 0.5.3 (2026-12-10)
+
+- New `setup/ce337.jl`: the course setup, run by students with one line in
+  Julia (see the README).  Six steps, each announced: checks the Julia
+  version (1.13), makes the folder ce337 in the home folder, sets up the
+  shared environment ce337 (LinGraph from GitHub, Plots, GraphViz,
+  Symbolics, Latexify), installs Pluto in Julia's default environment,
+  compiles, and checks (a small model, a drawing, a plot).  A failed step
+  says which and where to look in the setup guide; running it again is safe.
+- No change to LinGraph itself.
+
 ## 0.5.2 (2026-12-08)
 
 Found while converting the S26 tuned-mass-damper notebook (Rowell 14.23).
