@@ -8,7 +8,7 @@
 #   1. checks the Julia version and the free disk space
 #   2. makes your course folder, ce337, in your home folder
 #   3. sets up the course environment, ce337: LinGraph and the packages the
-#      course uses (Plots, GraphViz, Symbolics, Latexify)
+#      course uses (Plots, PlutoUI, GraphViz, Symbolics, Latexify)
 #   4. installs Pluto, for notebooks
 #   5. finishes compiling (most of it happens during steps 3 and 4)
 #   6. checks that it all works, and opens your course folder
@@ -21,7 +21,7 @@ import Pkg
 
 const COURSE_JULIA = v"1.13"          # the course's Julia version (major.minor)
 const LINGRAPH_URL = "https://github.com/jwbaugh/LinGraph.jl"
-const PACKAGES     = ["Plots", "GraphViz", "Symbolics", "Latexify"]
+const PACKAGES     = ["Plots", "PlutoUI", "GraphViz", "Symbolics", "Latexify"]
 const ENVIRONMENT  = "ce337"          # the shared environment's name
 const FOLDER       = joinpath(homedir(), "ce337")
 const NEED_GB      = 5      # free space to ask for (the setup uses about 2.5 GB)
@@ -106,7 +106,7 @@ end
 
 function check_all()
     heading(6, "Checking")
-    @eval Main using LinGraph, GraphViz, Plots
+    @eval Main using LinGraph, GraphViz, Plots, PlutoUI
     # Packages loaded just now are newer than this function (Julia's "world
     # age" rule), so the checks run through invokelatest.
     Base.invokelatest(run_checks)

@@ -5,6 +5,15 @@ update, the folder is copied to `old/LinGraph-<version>/`.  Versions are
 MAJOR.MINOR.PATCH: the last number for fixes, the middle for new features;
 1.0.0 when students first get it (S27).
 
+## 0.5.5 (2026-12-29)
+
+- `setup/ce337.jl` also installs PlutoUI (sliders and the table of contents)
+  in the course environment, and checks that it loads.  Course notebooks such
+  as `diffeq.jl` need it there; without it they work only on a computer that
+  has PlutoUI in Julia's default environment.
+- Anyone who has already run the setup line can run it again to add it.
+- No change to LinGraph itself.
+
 ## 0.5.4 (2026-12-10)
 
 From the first full run on a fresh Windows 11 (about 20 minutes; the
